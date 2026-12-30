@@ -19,7 +19,7 @@ Every row is a file you can read in [`examples/`](examples/) before deciding.
 | | |
 |---|---|
 | **One gate command** | `check:all` runs Biome → `tsc --noEmit` → tests, cheap-first, so a type error surfaces in seconds instead of after the suite. `scripts/gate.ts` detects npm, pnpm, bun or yarn at runtime, so the command is the same whichever you use. |
-| **A coverage floor that fails** | 85%, enforced in CI. Under Vitest that is lines, branches, functions **and** statements — over an explicit `src/**/*.ts` include, so an untested file counts against you rather than vanishing from the table. Under `bun test` it is functions and lines only, with no include; [#5](https://github.com/vx-daniel/slop-factory/issues/5) carries the measurement. `COVERAGE.md` is regenerated from the report. |
+| **A coverage floor that fails** | 85%, enforced in CI. Under Vitest that is lines, branches, functions **and** statements — over an explicit `src/**/*.ts` include, so an untested file counts against you rather than vanishing from the table. Under `bun test` it is functions and lines only, with no include; [#5](https://github.com/dopamine911/slop-factory/issues/5) carries the measurement. `COVERAGE.md` is regenerated from the report. |
 | **A pre-commit hook** | Wired by `prepare` through `core.hooksPath`. No husky, no extra dependency, nothing to remember. |
 | **CI that works on the first push** | `ci.yml` runs the gate. `coverage-main.yml` keeps `COVERAGE.md` current. `secret-scan.yml` fails a pull request that commits a secret — gitleaks, scoped to the PR's new commits, with no token to provision. |
 | **Rules an agent can use** | `CLAUDE.md`, the rules under `.claude/rules/`, and agent skills. Each rule states *the failure mode it blocks*, so a session with no memory of the decision can tell when it has stopped applying. |
@@ -45,10 +45,10 @@ migrated by hand — but the generator neither produces nor verifies that combin
 
 Because the claims above are checked rather than asserted:
 
-- **Every combination is generated, installed, and gated in CI.** The matrix is *derived* from the
-  contract's own constants rather than hand-listed, so adding a package manager extends it without anyone
-  remembering to. Most reachable combinations are installed and run their own gate; the ones it skips are
-  printed by the suite rather than passing silently.
+- **Every combination is enumerated, and the sampled ones are generated, installed, and gated in CI.** The
+  matrix is *derived* from the contract's own constants rather than hand-listed, so adding a package manager
+  extends it without anyone remembering to. Most reachable combinations are installed and run their own gate;
+  the ones it skips are printed by the suite rather than passing silently.
 - **The factory is held to the standard it ships.** Its `biome.jsonc` *extends*
   `modules/gate/source/biome.json` rather than restating it, so there is one copy of the rules — including
   the naming plugin. It runs its own pre-commit hook, and its own pull requests are reviewed and
@@ -107,16 +107,16 @@ one place to change it. The summaries below are pointers, not the record.
 
 | # | Limitation | Effect |
 |---|---|---|
-| [#2](https://github.com/vx-daniel/slop-factory/issues/2) | `generate` has no non-interactive mode | Requires a TTY; cannot run in CI or from a script |
-| [#3](https://github.com/vx-daniel/slop-factory/issues/3) | `bun + vitest` gets no `coverage-main.yml` | `COVERAGE.md` must be refreshed locally with `coverage:readme` |
-| [#4](https://github.com/vx-daniel/slop-factory/issues/4) | Package metadata is not publish-ready | No `repository` field — npm needs it for provenance; blocks the first `npm publish` |
-| [#5](https://github.com/vx-daniel/slop-factory/issues/5) | `bun test` coverage is blind to untested files | An untested `src/` file is absent from the report while the total reads 100% |
-| [#7](https://github.com/vx-daniel/slop-factory/issues/7) | Deprecated `actions/checkout@v4` / `setup-node@v4` pins | Generated projects emit a Node 20 deprecation annotation on their first CI run |
+| [#2](https://github.com/dopamine911/slop-factory/issues/2) | `generate` has no non-interactive mode | Requires a TTY; cannot run in CI or from a script |
+| [#3](https://github.com/dopamine911/slop-factory/issues/3) | `bun + vitest` gets no `coverage-main.yml` | `COVERAGE.md` must be refreshed locally with `coverage:readme` |
+| [#4](https://github.com/dopamine911/slop-factory/issues/4) | Package metadata is not publish-ready | No `repository` field — npm needs it for provenance; blocks the first `npm publish` |
+| [#5](https://github.com/dopamine911/slop-factory/issues/5) | `bun test` coverage is blind to untested files | An untested `src/` file is absent from the report while the total reads 100% |
+| [#7](https://github.com/dopamine911/slop-factory/issues/7) | Deprecated `actions/checkout@v4` / `setup-node@v4` pins | Generated projects emit a Node 20 deprecation annotation on their first CI run |
 
 One of these is worth understanding **before** choosing options at the prompt:
 
 **Choosing `bun test` weakens the coverage floor more than the metric count suggests**
-([#5](https://github.com/vx-daniel/slop-factory/issues/5)). Measured on Bun 1.3.14: an untested
+([#5](https://github.com/dopamine911/slop-factory/issues/5)). Measured on Bun 1.3.14: an untested
 `src/orphan.ts` containing a branch was absent from the coverage table entirely, the total still read
 `100.00`, and the floor passed. Bun has no equivalent of Vitest's `coverage.include`. The floor certifies
 that covered files are well covered — not that all files are covered.
@@ -140,7 +140,7 @@ npm run verify            # slow: generates, installs and gates the sampled comb
 KEEP_GENERATED_TREES=1 npm run verify   # same, but leaves the trees on disk to inspect
 ```
 
-`.github/workflows/ci.yml` runs all of the above on every push and pull request.
+`.github/workflows/ci.yml` runs all of the above on every push to `main` and every pull request into `main`.
 
 **Start at [CLAUDE.md](CLAUDE.md) if you are an agent**, and at
 [docs/module-contract.md](docs/module-contract.md) if you are about to touch a module.
@@ -166,4 +166,4 @@ matrix, so that is the one platform anything has actually been run on. macOS is 
 platform-specific was found when this was looked into — but expected is not verified. On Windows a generated
 project should be fine, while the factory's **own** test suite has known gaps: it spawns package managers in
 a form Node refuses on Windows, and compares an executable bit that Windows does not have.
-[#51](https://github.com/vx-daniel/slop-factory/issues/51) carries the detail and the options.
+[#51](https://github.com/dopamine911/slop-factory/issues/51) carries the detail and the options.

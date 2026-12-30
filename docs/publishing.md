@@ -1,6 +1,6 @@
 # Publishing
 
-> **Not publish-ready yet** — see [#4](https://github.com/vx-daniel/slop-factory/issues/4) for the
+> **Not publish-ready yet** — see [#4](https://github.com/dopamine911/slop-factory/issues/4) for the
 > metadata that has to land first.
 
 The published package is **only** `bin/`, `dist/`, and the README. `files` is an allowlist, so anything not
