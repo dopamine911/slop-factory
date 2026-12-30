@@ -46,7 +46,7 @@ executed.
 | Directory | Answers | Why this one |
 |---|---|---|
 | [`node-npm/`](node-npm/) | manager `npm`, runner `vitest`, features `config` | The default path. npm implies the Node runtime and therefore Vitest — the runner prompt is skipped — so this is the only shape an npm answer can produce. |
-| [`node-pnpm/`](node-pnpm/) | manager `pnpm`, runner `vitest`, features `config` | Differs from `node-npm/` in only eight files, and is committed *because* those are the eight people get wrong: the lockfile rule, and the CI step **order** pnpm requires. |
+| [`node-pnpm/`](node-pnpm/) | manager `pnpm`, runner `vitest`, features `config` | Differs from `node-npm/` in only nine files, and is committed *because* those are the files people get wrong: the lockfile rule, and the CI step **order** pnpm requires. |
 | [`bun/`](bun/) | manager `bun`, runner `bun-test`, features `config` | Bun with its own runner. Chosen over bun + Vitest because that combination differs from `node-npm/` in only a handful of files, while this one is a genuinely different tree. |
 | [`node-npm-monorepo/`](node-npm-monorepo/) | layout `monorepo`, manager `npm`, runner `vitest`, features `config` | The workspace layout — the only example that differs **structurally**: source moves under `packages/core/`, config stays at the root. Named as `node-npm` plus a layout suffix, and paired with npm + Vitest because the manager and runner deltas are already readable above, so this isolates the layout. |
 
@@ -63,7 +63,7 @@ fourth varies by **layout**, which is the only axis that changes the shape of th
 It would add three workflow files and nothing readable. Those workflows are copied **verbatim** — no
 Handlebars, no interpolation — so `modules/claude-workflows/source/.github/workflows/` already shows byte for
 byte what a project receives. A committed example earns its place when generated output *differs* from its
-template, as `tsconfig.json` and `CLAUDE.md` do; here it would only duplicate ~700 lines of review surface.
+template, as `tsconfig.json` and `CLAUDE.md` do; here it would only duplicate ~860 lines of review surface.
 
 `tests/layout.test.ts` covers the feature's placement — which files appear, which do not, and that a project
 declining it carries no mention of the token.
@@ -94,8 +94,10 @@ bun + Vitest project differs in only:
 - `.github/workflows/ci.yml` — `oven-sh/setup-bun` and `bun install --frozen-lockfile`
 - `.github/workflows/coverage-main.yml` — **absent**. No longer because the workflow is npm-specific — its
   install steps are interpolated now — but because it is unverified under Bun, see
-  [#3](https://github.com/vx-daniel/slop-factory/issues/3)
+  [#3](https://github.com/dopamine911/slop-factory/issues/3)
 - `docs/bun-runtime.md` replaces `docs/node-runtime.md` and `docs/npm.md`
+- `README.md`, `CLAUDE.md` and `docs/README.md` — the rendered prose names `bun` commands, and the docs
+  index lists the Bun document
 
 Everything else — `vitest.config.ts`, the four-metric floor, the `COVERAGE.md` pipeline, `src/config/` —
 is identical to `node-npm/`.

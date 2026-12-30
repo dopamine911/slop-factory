@@ -25,7 +25,7 @@ only fire on generator or CLI changes and each rebuilds, and the last takes minu
 The suites are independent: any combination of them can run in one `vitest` invocation. That was not always
 true — `packaging` used to build inside a hook, and the build deletes `dist/` out from under every suite
 that reads it, so combining projects failed nondeterministically and blamed whichever one happened to be
-reading ([#23](https://github.com/vx-daniel/slop-factory/issues/23)). The build now lives in the npm scripts,
+reading ([#23](https://github.com/dopamine911/slop-factory/issues/23)). The build now lives in the npm scripts,
 where every other `test:*` script already had it, and `modules/dist-is-not-a-test-fixture.test.ts` fails if a
 suite starts building again.
 
@@ -35,9 +35,9 @@ suite starts building again.
 The linter is the Biome config the factory ships, reached by `extends` — see
 [`module-contract.md`](module-contract.md). A green `npm run lint` here therefore means what it means in a
 generated project: same rules, same naming plugin, same pinned version, with
-`modules/gate/gate-config.test.ts` asserting the last two cannot drift apart.
+`modules/payload-copies.test.ts` and `modules/gate/gate-config.test.ts` asserting the last two cannot drift apart.
 
-`.github/workflows/ci.yml` runs all of them on every push and pull request.
+`.github/workflows/ci.yml` runs all of them on every push to `main` and every pull request into `main`.
 
 ## Why `prompts` is its own suite
 
@@ -55,7 +55,7 @@ answer rather than casting it.
 
 The same failure one level up, and it lasted longer. Everything after `runGenerate` answers its questions —
 the change log, "Done.", the failure exit, the cancellation report — was executed by **nothing**, measured
-with markers compiled into `cli.ts` and every suite run ([#52](https://github.com/vx-daniel/slop-factory/issues/52)).
+with markers compiled into `cli.ts` and every suite run ([#52](https://github.com/dopamine911/slop-factory/issues/52)).
 
 Two suites looked like they covered it. `cli.test.ts` spawns the real binary, but a child's stdin is a pipe
 and `runGenerate` refuses a non-TTY stdin before reaching a prompt. `prompt-session.test.ts` answers real

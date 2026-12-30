@@ -53,7 +53,7 @@ near-identical 50-line copies was the alternative.
 **`secret-scan.yml` is in `base` but the Claude workflows are opt-in**, even though they arrived
 together as organisation stubs. The split is the token: gitleaks needs no secret and works the moment a
 project is generated, so it belongs on by default. The Claude workflows are inert without
-`CLAUDE_CODE_OAUTH_TOKEN`, and ~700 lines of workflow that does nothing until a secret is provisioned reads
+`CLAUDE_CODE_OAUTH_TOKEN`, and ~860 lines of workflow that does nothing until a secret is provisioned reads
 as broken rather than as unconfigured — which is exactly the complaint the old stubs generated, since their
 own comments told most adopters to delete them.
 
@@ -62,7 +62,7 @@ in a template flag. The file is Vitest-specific — it reads the `json-summary` 
 `bun test` does not produce — but whether it ships is a question about the file *existing*, and template
 data can only make contents conditional, never decline to create a file. It ships for the Node managers
 only; that is an unverified-under-Bun limitation, not a necessity
-([#3](https://github.com/vx-daniel/slop-factory/issues/3)), so a `bun + vitest` project runs
+([#3](https://github.com/dopamine911/slop-factory/issues/3)), so a `bun + vitest` project runs
 `coverage:readme` locally instead.
 
 ## The `bun test` trade, and why it is offered anyway

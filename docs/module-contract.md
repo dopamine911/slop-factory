@@ -32,7 +32,7 @@ workspace, `packageSource/` lands in `packages/<name>/` and the split starts doi
 ## Why the copy trees are never rendered
 
 Handlebars and GitHub Actions both claim `{{ }}`.
-`modules/base/source/.github/workflows/claude-pr-review.yml` is full of `${{ }}` expressions; run that
+`modules/claude-workflows/source/.github/workflows/claude-pr-review.yml` is full of `${{ }}` expressions; run that
 through Handlebars and each one resolves against the answers object, finds nothing, and emits an empty
 string — leaving a bare `$` and a silently broken workflow. It installs fine, it typechecks fine, and it
 fails only in CI.
